@@ -38,7 +38,7 @@ h1 {
 }
 
 .subtitle {
-    color: #ffffff;
+    color: white;
     font-size: 17px;
     margin-bottom: 25px;
 }
@@ -56,7 +56,7 @@ button {
 }
 
 button:hover {
-    background: #ffffff;
+    background: white;
     transform: scale(1.04);
 }
 
@@ -106,10 +106,8 @@ button:hover {
 }
 
 .puzzle-slot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
+    position: absolute;
 }
 
 .pieces-title {
@@ -244,7 +242,9 @@ button:hover {
     <section id="gameArea">
 
         <h1>JIGSAW PUZZLE</h1>
-        <p class="subtitle">Susun semua kepingan untuk melengkapkan puzzle.</p>
+        <p class="subtitle">
+            Susun semua kepingan untuk melengkapkan puzzle.
+        </p>
 
         <div class="progress-text" id="progress">
             0 / 6 KEPINGAN SELESAI
@@ -253,10 +253,14 @@ button:hover {
         <div class="puzzle-board" id="puzzleBoard"></div>
 
         <h3 class="pieces-title">KEPINGAN PUZZLE</h3>
+
         <div class="pieces-container" id="piecesContainer"></div>
 
         <div class="controls">
-            <button class="small-button" onclick="toggleMusic()" id="musicButton">
+            <button
+                class="small-button"
+                onclick="toggleMusic()"
+                id="musicButton">
                 PAUSE MUZIK
             </button>
         </div>
@@ -265,21 +269,33 @@ button:hover {
 
 </div>
 
-<!-- VICTORY SCREEN -->
+<!-- SKRIN KEMENANGAN -->
 <section id="victory">
     <div class="victory-content">
         <h1>TAHNIAH!</h1>
+
         <p>
             Puzzle berjaya disiapkan!<br>
             Detik perasmian Bedwatcher Mustang.
         </p>
+
         <button onclick="playAgain()">MAIN SEMULA</button>
     </div>
 </section>
 
-<!-- AUDIO -->
-<audio id="music" src="puzzle%20music.MP3" loop preload="auto"></audio>
-<audio id="applause" src="poptepuk.MP3" preload="auto"></audio>
+<!-- FAIL AUDIO ASAL -->
+<audio
+    id="music"
+    src="puzzle%20music.MP3"
+    loop
+    preload="auto">
+</audio>
+
+<audio
+    id="applause"
+    src="poptepuk.mp3"
+    preload="auto">
+</audio>
 
 <script>
 const IMAGE = "BACKDROP%20BEDWATCHER.jpg";
@@ -292,28 +308,37 @@ let selectedPiece = null;
 let placedCount = 0;
 let musicEnabled = true;
 let gameStarted = false;
+let victoryTriggered = false;
 
 const board = document.getElementById("puzzleBoard");
 const piecesContainer = document.getElementById("piecesContainer");
+
 const music = document.getElementById("music");
 const applause = document.getElementById("applause");
 
+
+// ===================================
+// MULA PERMAINAN
+// ===================================
+
 function beginGame() {
+
     document.getElementById("intro").style.display = "none";
     document.getElementById("gameArea").style.display = "block";
     document.getElementById("victory").style.display = "none";
 
     gameStarted = true;
+    victoryTriggered = false;
     musicEnabled = true;
-
-    music.volume = 0.65;
-    music.currentTime = 0;
 
     applause.pause();
     applause.currentTime = 0;
 
+    music.volume = 0.65;
+    music.currentTime = 0;
+
     music.play().catch(error => {
-        console.log("Muzik tidak dapat dimainkan:", error);
+        console.log("Muzik latar tidak dapat dimainkan:", error);
     });
 
     document.getElementById("musicButton").textContent = "PAUSE MUZIK";
@@ -321,7 +346,13 @@ function beginGame() {
     createPuzzle();
 }
 
+
+// ===================================
+// BINA PUZZLE
+// ===================================
+
 function createPuzzle() {
+
     board.innerHTML = "";
     piecesContainer.innerHTML = "";
 
@@ -333,11 +364,14 @@ function createPuzzle() {
     let pieces = [];
 
     for (let row = 0; row < ROWS; row++) {
+
         for (let col = 0; col < COLS; col++) {
 
             const index = row * COLS + col;
 
+            // RUANG PUZZLE
             const slot = document.createElement("div");
+
             slot.className = "puzzle-slot";
             slot.dataset.correct = index;
 
@@ -354,56 +388,83 @@ function createPuzzle() {
             });
 
             slot.addEventListener("click", function() {
+
                 if (selectedPiece) {
                     placePiece(selectedPiece, slot);
                 }
+
             });
 
             board.appendChild(slot);
 
+
+            // KEPINGAN PUZZLE
             const piece = document.createElement("div");
+
             piece.className = "piece";
             piece.draggable = true;
             piece.dataset.index = index;
 
             piece.style.backgroundImage = `url("${IMAGE}")`;
-            piece.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
+
+            piece.style.backgroundSize =
+                `${COLS * 100}% ${ROWS * 100}%`;
+
             piece.style.backgroundPosition =
                 `${col * 100 / (COLS - 1)}% ${row * 100 / (ROWS - 1)}%`;
 
+
             piece.addEventListener("dragstart", function() {
+
                 selectedPiece = piece;
                 piece.classList.add("selected");
+
             });
 
             piece.addEventListener("dragend", function() {
+
                 piece.classList.remove("selected");
+
             });
 
             piece.addEventListener("click", function() {
+
                 if (piece.parentElement === piecesContainer) {
+
                     if (selectedPiece) {
                         selectedPiece.classList.remove("selected");
                     }
 
                     selectedPiece = piece;
                     piece.classList.add("selected");
+
                 }
+
             });
 
             pieces.push(piece);
+
         }
+
     }
 
-    // Susun kepingan secara rawak
+
+    // ACAK KEPINGAN
     pieces.sort(() => Math.random() - 0.5);
 
     pieces.forEach(piece => {
         piecesContainer.appendChild(piece);
     });
+
 }
 
+
+// ===================================
+// LETAK KEPINGAN
+// ===================================
+
 function placePiece(piece, slot) {
+
     if (!piece || !slot || slot.children.length > 0) {
         return;
     }
@@ -411,7 +472,9 @@ function placePiece(piece, slot) {
     const correctIndex = Number(piece.dataset.index);
     const slotIndex = Number(slot.dataset.correct);
 
+    // SEMAK KEDUDUKAN
     if (correctIndex !== slotIndex) {
+
         slot.classList.add("highlight");
 
         setTimeout(() => {
@@ -421,17 +484,19 @@ function placePiece(piece, slot) {
         return;
     }
 
+
+    // PAPARKAN BAHAGIAN GAMBAR YANG BETUL
     const row = Math.floor(correctIndex / COLS);
     const col = correctIndex % COLS;
 
     const image = document.createElement("img");
+
     image.src = IMAGE;
     image.alt = "Puzzle piece";
 
     image.style.width = `${COLS * 100}%`;
     image.style.height = `${ROWS * 100}%`;
     image.style.maxWidth = "none";
-    image.style.position = "absolute";
 
     image.style.left = `${-col * 100}%`;
     image.style.top = `${-row * 100}%`;
@@ -439,78 +504,160 @@ function placePiece(piece, slot) {
     slot.appendChild(image);
 
     piece.remove();
+
     selectedPiece = null;
 
     placedCount++;
+
     updateProgress();
 
+
+    // SEMUA KEPINGAN SELESAI
     if (placedCount === TOTAL) {
         showVictory();
     }
+
 }
+
+
+// ===================================
+// KEMASKINI PROGRESS
+// ===================================
 
 function updateProgress() {
+
     document.getElementById("progress").textContent =
         `${placedCount} / ${TOTAL} KEPINGAN SELESAI`;
+
 }
 
+
+// ===================================
+// KAWAL MUZIK LATAR
+// ===================================
+
 function toggleMusic() {
+
     if (!gameStarted) return;
 
     if (music.paused) {
+
         music.play().catch(error => {
             console.log("Muzik tidak dapat dimainkan:", error);
         });
 
         musicEnabled = true;
-        document.getElementById("musicButton").textContent = "PAUSE MUZIK";
+
+        document.getElementById("musicButton").textContent =
+            "PAUSE MUZIK";
+
     } else {
+
         music.pause();
+
         musicEnabled = false;
-        document.getElementById("musicButton").textContent = "MAIN MUZIK";
+
+        document.getElementById("musicButton").textContent =
+            "MAIN MUZIK";
+
     }
+
 }
 
-// Apabila puzzle selesai
+
+// ===================================
+// PUZZLE SELESAI
+// ===================================
+
 function showVictory() {
+
+    if (victoryTriggered) return;
+
+    victoryTriggered = true;
     gameStarted = false;
 
-    // Fade out muzik latar
-    const fadeOut = setInterval(() => {
-        if (music.volume > 0.05) {
-            music.volume = Math.max(0, music.volume - 0.05);
-        } else {
-            music.pause();
-            music.currentTime = 0;
-            music.volume = 0.65;
-            clearInterval(fadeOut);
-        }
-    }, 100);
+    // PAPARKAN SKRIN KEMENANGAN
+    document.getElementById("victory").style.display = "flex";
 
-    // Mainkan fail MP3 tepukan
+
+    // HENTIKAN MUZIK LATAR DAHULU
+    if (!music.paused && music.volume > 0) {
+
+        const fadeOut = setInterval(() => {
+
+            music.volume = Math.max(0, music.volume - 0.05);
+
+            if (music.volume <= 0) {
+
+                clearInterval(fadeOut);
+
+                music.pause();
+                music.currentTime = 0;
+                music.volume = 0.65;
+
+                // MAINKAN FAIL MP3 TEPukan ASAL
+                playApplause();
+
+            }
+
+        }, 100);
+
+    } else {
+
+        music.pause();
+        music.currentTime = 0;
+        music.volume = 0.65;
+
+        // JIKA MUZIK LATAR SUDAH PAUSE
+        playApplause();
+
+    }
+
+
+    // CONFETTI
+    launchConfetti();
+
+}
+
+
+// ===================================
+// MAIN FAIL POPTEPUK.MP3
+// ===================================
+
+function playApplause() {
+
     applause.pause();
     applause.currentTime = 0;
     applause.volume = 1;
 
     applause.play().catch(error => {
-        console.log("Fail poptepuk.mp3 tidak dapat dimainkan:", error);
+        console.log("Ralat memainkan poptepuk.mp3:", error);
     });
 
-    // Paparkan skrin kemenangan
-    document.getElementById("victory").style.display = "flex";
-
-    // Kesan confetti
-    launchConfetti();
 }
 
+
+// ===================================
+// CONFETTI
+// ===================================
+
 function launchConfetti() {
-    const colors = ["#ffbc52", "#ffffff", "#d9a441", "#4ca6c8"];
+
+    const colors = [
+        "#ffbc52",
+        "#ffffff",
+        "#d9a441",
+        "#4ca6c8"
+    ];
 
     for (let i = 0; i < 100; i++) {
+
         const confetti = document.createElement("div");
 
         confetti.className = "confetti";
+
         confetti.style.left = Math.random() * 100 + "vw";
+
         confetti.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
 
@@ -525,29 +672,42 @@ function launchConfetti() {
         setTimeout(() => {
             confetti.remove();
         }, 6000);
+
     }
+
 }
 
+
+// ===================================
+// MAIN SEMULA
+// ===================================
+
 function playAgain() {
+
     document.getElementById("victory").style.display = "none";
 
     applause.pause();
     applause.currentTime = 0;
 
-    music.volume = 0.65;
+    music.pause();
     music.currentTime = 0;
+    music.volume = 0.65;
 
     musicEnabled = true;
     gameStarted = true;
+    victoryTriggered = false;
 
     music.play().catch(error => {
         console.log("Muzik tidak dapat dimainkan:", error);
     });
 
-    document.getElementById("musicButton").textContent = "PAUSE MUZIK";
+    document.getElementById("musicButton").textContent =
+        "PAUSE MUZIK";
 
     createPuzzle();
+
 }
+
 </script>
 
 </body>
