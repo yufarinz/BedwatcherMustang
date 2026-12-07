@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Jigsaw Puzzle</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  color: #17345b;
+  text-align: center;
+}
+
+header {
+  background: #102e50;
+  color: white;
+  padding: 28px 15px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(23px, 4vw, 34px);
+  letter-spacing: 1px;
+}
+
+header p {
+  margin: 0;
+  color: #d5e2ef;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 25px 15px 40px;
+}
+
+h2 {
+  margin-bottom: 8px;
+}
+
+.instruction {
+  color: #53677e;
+  margin-bottom: 22px;
+}
+
+.game-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #102e5014;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+.board, .tray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.board {
+  background: #dce5ee;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.slot {
+  aspect-ratio: 8 / 9;
+  background: #e8edf3;
+  border: 2px dashed #a9b9ca;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.slot.correct {
+  border: 2px solid #2c9871;
+}
+
+.piece {
+  width: 100%;
+  height: 100%;
+  background-image: url("BACKDROP%20BEDWATCHER.jpg");
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  cursor: grab;
+  border-radius: 3px;
+}
+
+.piece:active {
+  cursor: grabbing;
+}
+
+.piece.dragging {
+  opacity: 0.4;
+}
+
+.slot .piece {
+  cursor: default;
+}
+
+.tray {
+  min-height: 210px;
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.tray .piece {
+  border: 1px solid #ccd7e2;
+  box-shadow: 0 2px 5px #00000012;
+}
+
+.controls {
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #123b66;
+  color: white;
+  padding: 13px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #205587;
+}
+
+#status {
+  margin: 18px 0;
+  font-weight: bold;
+  color: #245b82;
+  min-height: 24px;
+}
+
+#success {
+  display: none;
+  background: white;
+  border: 2px solid #2c9871;
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+#success h2 {
+  color: #237c5d;
+}
+
+footer {
+  padding: 20px;
+  background: #102e50;
+  color: white;
+  font-size: 13px;
+}
+
+@media(max-width: 700px) {
+  .game-area {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>INTERACTIVE JIGSAW PUZZLE</h1>
+  <p>BEDWATCHER MUSTANG</p>
+</header>
+
+<main>
+
+  <h2>Lengkapkan Puzzle!</h2>
+  <p class="instruction">
+    Seret setiap kepingan gambar ke petak yang betul.
+  </p>
+
+  <div class="game-area">
+
+    <section class="panel">
+      <h3>RUANG PUZZLE</h3>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="panel">
+      <h3>KEPINGAN PUZZLE</h3>
+      <div class="tray" id="tray"></div>
+    </section>
+
+  </div>
+
+  <div id="status">
+    Susun keenam-enam kepingan untuk melengkapkan gambar.
+  </div>
+
+  <div class="controls">
+    <button onclick="startGame()">MULA SEMULA</button>
+  </div>
+
+  <div id="success">
+    <h2>TAHNIAH!</h2>
+    <p>PUZZLE BERJAYA DILENGKAPKAN!</p>
+    <p>Terima kasih kerana menjayakan gimik perasmian ini.</p>
+    <button onclick="startGame()">MAIN SEMULA</button>
+  </div>
+
+</main>
+
+<footer>
+  HOSPITAL SEGAMAT | INTERACTIVE DIGITAL EXPERIENCE
+</footer>
+
+<script>
+const board = document.getElementById("board");
+const tray = document.getElementById("tray");
+const statusText = document.getElementById("status");
+const success = document.getElementById("success");
+
+let completed = 0;
+
+function createPiece(number) {
+  const piece = document.createElement("div");
+  piece.className = "piece";
+  piece.draggable = true;
+  piece.dataset.number = number;
+
+  const col = number % 3;
+  const row = Math.floor(number / 3);
+
+  piece.style.backgroundPosition =
+    `${col * 50}% ${row * 100}%`;
+
+  piece.addEventListener("dragstart", function(e) {
+    e.dataTransfer.setData("text/plain", number);
+    piece.classList.add("dragging");
+  });
+
+  piece.addEventListener("dragend", function() {
+    piece.classList.remove("dragging");
+  });
+
+  return piece;
+}
+
+function startGame() {
+  board.innerHTML = "";
+  tray.innerHTML = "";
+  completed = 0;
+  success.style.display = "none";
+
+  statusText.textContent =
+    "Susun keenam-enam kepingan untuk melengkapkan gambar.";
+
+  // Create six empty puzzle slots
+  for (let i = 0; i < 6; i++) {
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    slot.dataset.target = i;
+
+    slot.addEventListener("dragover", function(e) {
+      if (!slot.classList.contains("correct")) {
+        e.preventDefault();
+      }
+    });
+
+    slot.addEventListener("drop", function(e) {
+      e.preventDefault();
+
+      if (slot.children.length > 0) return;
+
+      const number = Number(
+        e.dataTransfer.getData("text/plain")
+      );
+
+      if (number !== Number(slot.dataset.target)) {
+        statusText.textContent =
+          "Belum tepat! Cuba kepingan yang lain.";
+        return;
+      }
+
+      const piece = document.querySelector(
+        `.piece[data-number="${number}"]`
+      );
+
+      if (!piece) return;
+
+      slot.appendChild(piece);
+      slot.classList.add("correct");
+
+      piece.draggable = false;
+      completed++;
+
+      statusText.textContent =
+        `Hebat! ${completed} daripada 6 kepingan berjaya disusun.`;
+
+      if (completed === 6) {
+        statusText.textContent = "Puzzle berjaya disiapkan!";
+        success.style.display = "block";
+      }
+    });
+
+    board.appendChild(slot);
+  }
+
+  // Shuffle the six pieces
+  const numbers = [0, 1, 2, 3, 4, 5];
+
+  for (let i = numbers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+  }
+
+  numbers.forEach(number => {
+    tray.appendChild(createPiece(number));
+  });
+}
+
+startGame();
+</script>
+
+</body>
+</html>
