@@ -4,788 +4,550 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bedwatcher Mustang | Grand Opening</title>
+<title>Grand Opening - Bedwatcher Mustang</title>
 
 <style>
-:root {
-  --navy:#102E50;
-  --deep:#07182C;
-  --gold:#C6A45B;
-  --white:#F5F4EF;
+* {
+    box-sizing: border-box;
 }
-
-* {box-sizing:border-box}
 
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--navy);
-  color:var(--white);
-  text-align:center;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #071a33;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
 }
 
-header {
-  padding:23px 12px;
-  background:var(--deep);
-  border-bottom:2px solid var(--gold);
+.container {
+    width: 95%;
+    max-width: 1000px;
+    text-align: center;
+    padding: 25px 15px;
 }
 
-header h1 {
-  margin:0;
-  font-size:clamp(22px,4vw,35px);
-  letter-spacing:2px;
+h1 {
+    color: #ffbc52;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
 }
 
-header p {
-  color:var(--gold);
-  margin:9px 0 0;
-  letter-spacing:3px;
-  font-size:12px;
+.subtitle {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 25px;
 }
 
 button {
-  background:var(--gold);
-  color:var(--navy);
-  border:0;
-  border-radius:5px;
-  padding:14px 27px;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-  letter-spacing:1px;
-  transition:.25s;
+    background: #ffbc52;
+    color: #071a33;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-  background:#E5CA88;
-  transform:translateY(-2px);
+    background: #ffffff;
+    transform: scale(1.04);
 }
-
-.secondary {
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-}
-
-.hidden {display:none!important}
 
 #intro {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  background:radial-gradient(ellipse at center,
-    #284D72 0%,#102E50 55%,#07182C 100%);
-  animation:fade 1.2s ease;
+    display: block;
 }
 
-.intro-content {
-  max-width:760px;
-  width:100%;
-  padding:45px 25px;
-  background:#102E50CC;
-  border:1px solid var(--gold);
-  box-shadow:0 0 50px #0005;
-  animation:rise 1.2s ease;
+.intro-image {
+    width: 100%;
+    max-width: 700px;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 15px auto 25px;
+    display: block;
 }
 
-.intro-brand,.victory-brand {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:14px;
+#gameArea {
+    display: none;
 }
 
-.intro-content h1 {
-  color:var(--gold);
-  font-size:clamp(30px,6vw,54px);
-  letter-spacing:3px;
-  margin:22px 0;
+.progress-text {
+    margin: 12px 0;
+    color: #ffbc52;
+    font-weight: bold;
 }
 
-.intro-content h2 {letter-spacing:3px}
-
-.intro-content p {
-  color:#DCE5EF;
-  line-height:1.8;
+.puzzle-board {
+    width: min(90vw, 600px);
+    aspect-ratio: 3 / 2;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 5px;
+    background: #ffbc52;
+    padding: 5px;
+    border-radius: 10px;
 }
 
-.gold-line {
-  width:110px;
-  height:2px;
-  background:var(--gold);
-  margin:23px auto;
+.puzzle-slot {
+    background: #102c50;
+    border: 2px dashed rgba(255, 188, 82, 0.65);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
 }
 
-@keyframes fade {
-  from {opacity:0}
-  to {opacity:1}
+.puzzle-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
-@keyframes rise {
-  from {opacity:0;transform:translateY(30px)}
-  to {opacity:1;transform:translateY(0)}
+.pieces-title {
+    color: #ffbc52;
+    margin-top: 25px;
 }
 
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:28px 15px 40px;
-}
-
-main h2 {color:var(--gold)}
-
-.subtitle {
-  color:#D4DFEB;
-  margin-bottom:25px;
-}
-
-.game-area {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:23px;
-  align-items:start;
-}
-
-.panel {
-  background:#F5F6F8;
-  color:var(--navy);
-  padding:18px;
-  border-radius:12px;
-  box-shadow:0 8px 25px #0003;
-}
-
-.panel h3 {
-  margin:0 0 17px;
-  letter-spacing:1px;
-}
-
-.board,.tray {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
-}
-
-.board {
-  padding:5px;
-  background:#D5DFE9;
-  border-radius:6px;
-}
-
-.slot {
-  aspect-ratio:8/9;
-  background:#E8EDF3;
-  border:2px dashed #9AADC1;
-  border-radius:4px;
-  overflow:hidden;
-}
-
-.slot.correct {
-  border:2px solid var(--gold);
-  animation:pop .35s ease;
-}
-
-.tray {
-  min-height:220px;
-  padding:6px;
-  background:#E8EDF3;
-  border-radius:6px;
+.pieces-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px auto;
+    max-width: 650px;
 }
 
 .piece {
-  width:100%;
-  height:100%;
-  background-image:url("BACKDROP%20BEDWATCHER.jpg");
-  background-repeat:no-repeat;
-  background-size:300% 200%;
-  cursor:grab;
-  border-radius:3px;
-  touch-action:none;
+    width: 105px;
+    aspect-ratio: 3 / 2;
+    border: 2px solid #ffbc52;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: grab;
+    background-size: 300% 200%;
+    background-repeat: no-repeat;
+    transition: transform 0.2s;
 }
 
-.tray .piece {
-  border:1px solid #B9C9D8;
-  box-shadow:0 2px 5px #0002;
+.piece:active {
+    cursor: grabbing;
+    transform: scale(1.05);
 }
 
-.progress-container {
-  max-width:500px;
-  height:9px;
-  margin:23px auto 12px;
-  background:#FFFFFF30;
-  border-radius:20px;
-  overflow:hidden;
+.piece.selected {
+    outline: 4px solid white;
+    transform: scale(1.05);
 }
 
-#progress {
-  width:0%;
-  height:100%;
-  background:var(--gold);
-  transition:width .4s;
-}
-
-#status {
-  color:#F0DFB5;
-  min-height:25px;
-  font-weight:bold;
+.puzzle-slot.highlight {
+    border: 3px solid #ffbc52;
 }
 
 .controls {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:22px 0;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-footer {
-  padding:21px 10px;
-  background:var(--deep);
-  border-top:1px solid var(--gold);
-  color:#D4DCE6;
-  font-size:12px;
-  letter-spacing:1px;
+.small-button {
+    padding: 10px 20px;
+    font-size: 14px;
 }
-
-/* VICTORY */
 
 #victory {
-  position:fixed;
-  inset:0;
-  z-index:30;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#07182CF5;
-  overflow:hidden;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(4, 16, 34, 0.96);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 .victory-content {
-  position:relative;
-  z-index:2;
-  max-width:720px;
-  width:100%;
-  padding:30px 20px;
-  animation:rise 1s ease;
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
 }
 
 .victory-content h1 {
-  color:var(--gold);
-  font-size:clamp(40px,8vw,70px);
-  letter-spacing:4px;
-  margin:20px 0;
+    font-size: clamp(35px, 7vw, 60px);
 }
-
-.victory-content h2 {color:var(--gold)}
 
 .victory-content p {
-  line-height:1.8;
-  color:#E5EAF0;
-}
-
-#finalImage {
-  width:min(90%,650px);
-  border:3px solid var(--gold);
-  border-radius:5px;
-  box-shadow:0 0 35px #C6A45B55;
-  margin:15px 0;
+    font-size: 20px;
+    line-height: 1.6;
 }
 
 .confetti {
-  position:absolute;
-  top:-25px;
-  width:9px;
-  height:15px;
-  background:var(--gold);
-  animation:falling 3s linear infinite;
-  pointer-events:none;
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 16px;
+    z-index: 20;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
 }
 
-@keyframes falling {
-  to {transform:translateY(110vh) rotate(720deg)}
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
 }
 
-@keyframes pop {
-  50% {transform:scale(1.06)}
-}
+@media (max-width: 500px) {
+    .piece {
+        width: 28%;
+    }
 
-@media(max-width:700px) {
-  .game-area {grid-template-columns:1fr}
-  .panel {padding:12px}
-  .intro-content {padding:30px 15px}
+    .puzzle-board {
+        width: 94vw;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ORIGINAL BACKGROUND MUSIC -->
-<audio id="music"
-src="puzzle%20music.MP3"
-loop
-preload="auto"></audio>
+<div class="container">
 
-<!-- INTRO -->
-<div id="intro">
-  <div class="intro-content">
-    <div class="intro-brand">HOSPITAL SEGAMAT</div>
-    <div class="gold-line"></div>
+    <!-- INTRO -->
+    <section id="intro">
+        <h1>GRAND OPENING</h1>
+        <p class="subtitle">BEDWATCHER MUSTANG</p>
 
-    <h1>GRAND OPENING</h1>
-    <h2>BEDWATCHER MUSTANG</h2>
+        <img
+            src="BACKDROP%20BEDWATCHER.jpg"
+            class="intro-image"
+            alt="Bedwatcher Mustang"
+        >
 
-    <p>
-      Sebuah pengalaman interaktif digital.<br>
-      Lengkapkan puzzle untuk menyempurnakan detik perasmian.
-    </p>
+        <p>Detik bersejarah bermula dengan satu sentuhan.</p>
 
-    <div class="gold-line"></div>
-
-    <button onclick="beginGame()">
-      MULA PERASMIAN
-    </button>
-
-    <p style="font-size:12px">
-      Muzik akan bermula apabila anda menekan butang perasmian.
-    </p>
-  </div>
-</div>
-
-<header>
-  <h1>INTERACTIVE JIGSAW PUZZLE</h1>
-  <p>BEDWATCHER MUSTANG</p>
-</header>
-
-<main>
-  <h2>Lengkapkan Puzzle</h2>
-  <p class="subtitle">
-    Seret enam kepingan ke kedudukan yang betul.
-  </p>
-
-  <div class="game-area">
-    <section class="panel">
-      <h3>RUANG PUZZLE</h3>
-      <div class="board" id="board"></div>
+        <button onclick="beginGame()">MULA PERASMIAN</button>
     </section>
 
-    <section class="panel">
-      <h3>KEPINGAN PUZZLE</h3>
-      <div class="tray" id="tray"></div>
+    <!-- PUZZLE -->
+    <section id="gameArea">
+
+        <h1>JIGSAW PUZZLE</h1>
+        <p class="subtitle">Susun semua kepingan untuk melengkapkan puzzle.</p>
+
+        <div class="progress-text" id="progress">
+            0 / 6 KEPINGAN SELESAI
+        </div>
+
+        <div class="puzzle-board" id="puzzleBoard"></div>
+
+        <h3 class="pieces-title">KEPINGAN PUZZLE</h3>
+        <div class="pieces-container" id="piecesContainer"></div>
+
+        <div class="controls">
+            <button class="small-button" onclick="toggleMusic()" id="musicButton">
+                PAUSE MUZIK
+            </button>
+        </div>
+
     </section>
-  </div>
 
-  <div class="progress-container">
-    <div id="progress"></div>
-  </div>
-
-  <div id="status">
-    Sedia untuk memulakan perasmian.
-  </div>
-
-  <div class="controls">
-    <button onclick="startGame()">MULA SEMULA</button>
-
-    <button class="secondary"
-    id="musicButton"
-    onclick="toggleMusic()">
-      ♫ MUSIC OFF
-    </button>
-  </div>
-</main>
-
-<footer>
-  HOSPITAL SEGAMAT | INTERACTIVE DIGITAL EXPERIENCE
-</footer>
-
-<!-- VICTORY -->
-<div id="victory" class="hidden">
-  <div class="victory-content">
-
-    <div class="victory-brand">HOSPITAL SEGAMAT</div>
-
-    <h1>TAHNIAH!</h1>
-    <div class="gold-line"></div>
-
-    <img
-    id="finalImage"
-    src="BACKDROP%20BEDWATCHER.jpg"
-    alt="Gambar majlis lengkap">
-
-    <h2>PUZZLE BERJAYA DILENGKAPKAN!</h2>
-
-    <p>
-      Satu kejayaan, satu pencapaian.<br>
-      Terima kasih kerana menjayakan detik istimewa ini.
-    </p>
-
-    <div class="gold-line"></div>
-
-    <button onclick="playAgain()">MAIN SEMULA</button>
-
-  </div>
 </div>
+
+<!-- VICTORY SCREEN -->
+<section id="victory">
+    <div class="victory-content">
+        <h1>TAHNIAH!</h1>
+        <p>
+            Puzzle berjaya disiapkan!<br>
+            Detik perasmian Bedwatcher Mustang.
+        </p>
+        <button onclick="playAgain()">MAIN SEMULA</button>
+    </div>
+</section>
+
+<!-- AUDIO -->
+<audio id="music" src="puzzle%20music.MP3" loop preload="auto"></audio>
+<audio id="applause" src="poptepuk.mp3" preload="auto"></audio>
 
 <script>
+const IMAGE = "BACKDROP%20BEDWATCHER.jpg";
 
-const board = document.getElementById("board");
-const tray = document.getElementById("tray");
-const statusText = document.getElementById("status");
-const progress = document.getElementById("progress");
-const victory = document.getElementById("victory");
-const intro = document.getElementById("intro");
+const ROWS = 2;
+const COLS = 3;
+const TOTAL = ROWS * COLS;
 
+let selectedPiece = null;
+let placedCount = 0;
+let musicEnabled = true;
+let gameStarted = false;
+
+const board = document.getElementById("puzzleBoard");
+const piecesContainer = document.getElementById("piecesContainer");
 const music = document.getElementById("music");
-const musicButton = document.getElementById("musicButton");
+const applause = document.getElementById("applause");
 
-let completed = 0;
-let musicEnabled = false;
-let audioContext = null;
-let celebrationStarted = false;
+function beginGame() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+    document.getElementById("victory").style.display = "none";
 
-/* CREATE AUDIO CONTEXT */
+    gameStarted = true;
+    musicEnabled = true;
 
-function prepareAudio() {
-  if (!audioContext) {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
+    music.volume = 0.65;
+    music.currentTime = 0;
 
-    if (AudioContextClass) {
-      audioContext = new AudioContextClass();
-    }
-  }
+    applause.pause();
+    applause.currentTime = 0;
 
-  if (audioContext && audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-}
-
-/* CREATE PUZZLE PIECE */
-
-function makePiece(n) {
-  const piece = document.createElement("div");
-
-  piece.className = "piece";
-  piece.draggable = true;
-  piece.dataset.number = n;
-
-  const col = n % 3;
-  const row = Math.floor(n / 3);
-
-  piece.style.backgroundPosition =
-    `${col * 50}% ${row * 100}%`;
-
-  piece.addEventListener("dragstart", function(e) {
-    e.dataTransfer.setData("text/plain", n);
-  });
-
-  return piece;
-}
-
-/* CREATE BOARD */
-
-function setupBoard() {
-  board.innerHTML = "";
-
-  for (let i = 0; i < 6; i++) {
-    const slot = document.createElement("div");
-
-    slot.className = "slot";
-    slot.dataset.target = i;
-
-    slot.addEventListener("dragover", function(e) {
-      if (!slot.classList.contains("correct")) {
-        e.preventDefault();
-      }
+    music.play().catch(error => {
+        console.log("Muzik tidak dapat dimainkan:", error);
     });
 
-    slot.addEventListener("drop", function(e) {
-      e.preventDefault();
+    document.getElementById("musicButton").textContent = "PAUSE MUZIK";
 
-      if (slot.children.length > 0) return;
+    createPuzzle();
+}
 
-      const number = Number(
-        e.dataTransfer.getData("text/plain")
-      );
+function createPuzzle() {
+    board.innerHTML = "";
+    piecesContainer.innerHTML = "";
 
-      if (number !== Number(slot.dataset.target)) {
-        statusText.textContent =
-          "Belum tepat! Cuba kepingan yang lain.";
+    placedCount = 0;
+    selectedPiece = null;
+
+    updateProgress();
+
+    let pieces = [];
+
+    for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+
+            const index = row * COLS + col;
+
+            const slot = document.createElement("div");
+            slot.className = "puzzle-slot";
+            slot.dataset.correct = index;
+
+            slot.addEventListener("dragover", function(event) {
+                event.preventDefault();
+            });
+
+            slot.addEventListener("drop", function(event) {
+                event.preventDefault();
+
+                if (selectedPiece) {
+                    placePiece(selectedPiece, slot);
+                }
+            });
+
+            slot.addEventListener("click", function() {
+                if (selectedPiece) {
+                    placePiece(selectedPiece, slot);
+                }
+            });
+
+            board.appendChild(slot);
+
+            const piece = document.createElement("div");
+            piece.className = "piece";
+            piece.draggable = true;
+            piece.dataset.index = index;
+
+            piece.style.backgroundImage = `url("${IMAGE}")`;
+            piece.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
+            piece.style.backgroundPosition =
+                `${col * 100 / (COLS - 1)}% ${row * 100 / (ROWS - 1)}%`;
+
+            piece.addEventListener("dragstart", function() {
+                selectedPiece = piece;
+                piece.classList.add("selected");
+            });
+
+            piece.addEventListener("dragend", function() {
+                piece.classList.remove("selected");
+            });
+
+            piece.addEventListener("click", function() {
+                if (piece.parentElement === piecesContainer) {
+                    if (selectedPiece) {
+                        selectedPiece.classList.remove("selected");
+                    }
+
+                    selectedPiece = piece;
+                    piece.classList.add("selected");
+                }
+            });
+
+            pieces.push(piece);
+        }
+    }
+
+    // Susun kepingan secara rawak
+    pieces.sort(() => Math.random() - 0.5);
+
+    pieces.forEach(piece => {
+        piecesContainer.appendChild(piece);
+    });
+}
+
+function placePiece(piece, slot) {
+    if (!piece || !slot || slot.children.length > 0) {
         return;
-      }
+    }
 
-      const piece = tray.querySelector(
-        `.piece[data-number="${number}"]`
-      );
+    const correctIndex = Number(piece.dataset.index);
+    const slotIndex = Number(slot.dataset.correct);
 
-      if (!piece) return;
+    if (correctIndex !== slotIndex) {
+        slot.classList.add("highlight");
 
-      slot.appendChild(piece);
-      slot.classList.add("correct");
-      piece.draggable = false;
+        setTimeout(() => {
+            slot.classList.remove("highlight");
+        }, 500);
 
-      completed++;
+        return;
+    }
 
-      progress.style.width =
-        (completed / 6 * 100) + "%";
+    const row = Math.floor(correctIndex / COLS);
+    const col = correctIndex % COLS;
 
-      statusText.textContent =
-        `HEBAT! ${completed} / 6 KEPINGAN SELESAI`;
+    const image = document.createElement("img");
+    image.src = IMAGE;
+    image.alt = "Puzzle piece";
 
-      if (completed === 6) {
-        statusText.textContent =
-          "TAHNIAH! PUZZLE BERJAYA DILENGKAPKAN!";
+    image.style.width = `${COLS * 100}%`;
+    image.style.height = `${ROWS * 100}%`;
+    image.style.maxWidth = "none";
+    image.style.position = "absolute";
 
-        setTimeout(showVictory, 800);
-      }
+    image.style.left = `${-col * 100}%`;
+    image.style.top = `${-row * 100}%`;
+
+    slot.appendChild(image);
+
+    piece.remove();
+    selectedPiece = null;
+
+    placedCount++;
+    updateProgress();
+
+    if (placedCount === TOTAL) {
+        showVictory();
+    }
+}
+
+function updateProgress() {
+    document.getElementById("progress").textContent =
+        `${placedCount} / ${TOTAL} KEPINGAN SELESAI`;
+}
+
+function toggleMusic() {
+    if (!gameStarted) return;
+
+    if (music.paused) {
+        music.play().catch(error => {
+            console.log("Muzik tidak dapat dimainkan:", error);
+        });
+
+        musicEnabled = true;
+        document.getElementById("musicButton").textContent = "PAUSE MUZIK";
+    } else {
+        music.pause();
+        musicEnabled = false;
+        document.getElementById("musicButton").textContent = "MAIN MUZIK";
+    }
+}
+
+// Apabila puzzle selesai
+function showVictory() {
+    gameStarted = false;
+
+    // Fade out muzik latar
+    const fadeOut = setInterval(() => {
+        if (music.volume > 0.05) {
+            music.volume = Math.max(0, music.volume - 0.05);
+        } else {
+            music.pause();
+            music.currentTime = 0;
+            music.volume = 0.65;
+            clearInterval(fadeOut);
+        }
+    }, 100);
+
+    // Mainkan fail MP3 tepukan
+    applause.pause();
+    applause.currentTime = 0;
+    applause.volume = 1;
+
+    applause.play().catch(error => {
+        console.log("Fail poptepuk.mp3 tidak dapat dimainkan:", error);
     });
 
-    board.appendChild(slot);
-  }
+    // Paparkan skrin kemenangan
+    document.getElementById("victory").style.display = "flex";
+
+    // Kesan confetti
+    launchConfetti();
 }
 
-/* RESET GAME */
+function launchConfetti() {
+    const colors = ["#ffbc52", "#ffffff", "#d9a441", "#4ca6c8"];
 
-function startGame() {
-  completed = 0;
-  celebrationStarted = false;
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
 
-  victory.classList.add("hidden");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
 
-  progress.style.width = "0%";
+        confetti.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
 
-  statusText.textContent =
-    "Susun keenam-enam kepingan untuk melengkapkan gambar.";
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
 
-  setupBoard();
-  tray.innerHTML = "";
+        document.body.appendChild(confetti);
 
-  let pieces = [0,1,2,3,4,5];
-
-  for (let i = pieces.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pieces[i],pieces[j]] = [pieces[j],pieces[i]];
-  }
-
-  pieces.forEach(n => tray.appendChild(makePiece(n)));
-}
-
-/* START GAME AND MUSIC */
-
-async function beginGame() {
-  prepareAudio();
-
-  intro.classList.add("hidden");
-
-  startGame();
-
-  music.volume = 0.65;
-  musicEnabled = true;
-
-  musicButton.textContent = "♫ MUSIC ON";
-
-  statusText.textContent =
-    "Muzik dimainkan. Selamat melengkapkan puzzle!";
-
-  try {
-    await music.play();
-  } catch(error) {
-    musicEnabled = false;
-    musicButton.textContent = "♫ MUSIC OFF";
-
-    statusText.textContent =
-      "Audio tidak dapat dimainkan. Sila semak fail MP3.";
-  }
-}
-
-/* MUSIC CONTROL */
-
-async function toggleMusic() {
-  if (music.paused) {
-    try {
-      await music.play();
-
-      musicEnabled = true;
-      musicButton.textContent = "♫ MUSIC ON";
-
-      statusText.textContent = "Muzik sedang dimainkan.";
-    } catch(error) {
-      statusText.textContent = "Muzik tidak dapat dimainkan.";
+        setTimeout(() => {
+            confetti.remove();
+        }, 6000);
     }
-  } else {
-    music.pause();
-
-    musicEnabled = false;
-    musicButton.textContent = "♫ MUSIC OFF";
-
-    statusText.textContent = "Muzik dihentikan.";
-  }
 }
-
-/* CINEMATIC AUDIO FADE OUT */
-
-function fadeOutMusic() {
-  const startVolume = music.volume;
-  const duration = 1200;
-  const steps = 24;
-  let step = 0;
-
-  const fadeTimer = setInterval(() => {
-    step++;
-
-    music.volume = Math.max(
-      0,
-      startVolume * (1 - step / steps)
-    );
-
-    if (step >= steps) {
-      clearInterval(fadeTimer);
-      music.pause();
-      music.currentTime = 0;
-      music.volume = 0.65;
-    }
-  }, duration / steps);
-}
-
-/* GENERATE DIGITAL AUDIENCE APPLAUSE */
-
-function playApplause() {
-  if (!audioContext) return;
-
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-
-  const ctx = audioContext;
-  const now = ctx.currentTime;
-
-  // Create a reusable noise buffer.
-  const buffer = ctx.createBuffer(
-    1,
-    ctx.sampleRate,
-    ctx.sampleRate
-  );
-
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < data.length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  // Multiple overlapping claps create an applause effect.
-  for (let i = 0; i < 170; i++) {
-    const source = ctx.createBufferSource();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    source.buffer = buffer;
-
-    filter.type = "bandpass";
-    filter.frequency.value = 1100 + Math.random() * 2100;
-    filter.Q.value = 0.6 + Math.random() * 1.4;
-
-    const start = now + Math.random() * 5.5;
-    const duration = 0.045 + Math.random() * 0.09;
-    const volume = 0.035 + Math.random() * 0.09;
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(
-      volume, start + 0.008
-    );
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001, start + duration
-    );
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    source.start(start);
-    source.stop(start + duration + 0.02);
-  }
-
-  // Add a gentle cinematic victory chime.
-  const notes = [
-    {freq:523.25,time:0},
-    {freq:659.25,time:0.22},
-    {freq:783.99,time:0.44},
-    {freq:1046.50,time:0.72}
-  ];
-
-  notes.forEach(note => {
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = note.freq;
-
-    const start = now + note.time;
-
-    gain.gain.setValueAtTime(0.0001,start);
-    gain.gain.exponentialRampToValueAtTime(
-      0.12,start + 0.035
-    );
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,start + 1.3
-    );
-
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-
-    oscillator.start(start);
-    oscillator.stop(start + 1.35);
-  });
-}
-
-/* VICTORY CELEBRATION */
-
-function showVictory() {
-  if (celebrationStarted) return;
-
-  celebrationStarted = true;
-
-  // Stop background music smoothly.
-  fadeOutMusic();
-
-  // Switch to applause and victory sound.
-  playApplause();
-
-  // Show celebration screen.
-  victory.classList.remove("hidden");
-
-  // Gold confetti animation.
-  for (let i = 0; i < 100; i++) {
-    const c = document.createElement("div");
-
-    c.className = "confetti";
-    c.style.left = Math.random() * 100 + "%";
-    c.style.animationDelay = Math.random() * 2 + "s";
-    c.style.animationDuration =
-      (2.5 + Math.random() * 2) + "s";
-
-    victory.appendChild(c);
-  }
-}
-
-/* PLAY AGAIN */
 
 function playAgain() {
-  victory.querySelectorAll(".confetti").forEach(c => {
-    c.remove();
-  });
+    document.getElementById("victory").style.display = "none";
 
-  // Start the background music again for the next round.
-  if (musicEnabled) {
-    music.play().catch(() => {});
-  }
+    applause.pause();
+    applause.currentTime = 0;
 
-  startGame();
+    music.volume = 0.65;
+    music.currentTime = 0;
+
+    musicEnabled = true;
+    gameStarted = true;
+
+    music.play().catch(error => {
+        console.log("Muzik tidak dapat dimainkan:", error);
+    });
+
+    document.getElementById("musicButton").textContent = "PAUSE MUZIK";
+
+    createPuzzle();
 }
-
-startGame();
-
 </script>
 
 </body>
