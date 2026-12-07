@@ -4,397 +4,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Bedwatcher Mustang | Grand Opening</title>
 
 <style>
 :root {
-  --navy: #102E50;
-  --deep: #07182C;
-  --blue: #1B456E;
-  --gold: #C6A45B;
-  --white: #F5F4EF;
+  --navy:#102E50;
+  --deep:#07182C;
+  --gold:#C6A45B;
+  --white:#F5F4EF;
 }
 
-* {
-  box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  text-align:center;
 }
 
 header {
-  padding: 23px 12px;
-  background: var(--deep);
-  border-bottom: 2px solid var(--gold);
+  padding:23px 12px;
+  background:var(--deep);
+  border-bottom:2px solid var(--gold);
 }
 
 header h1 {
-  margin: 0;
-  font-size: clamp(22px, 4vw, 35px);
-  letter-spacing: 2px;
+  margin:0;
+  font-size:clamp(22px,4vw,35px);
+  letter-spacing:2px;
 }
 
 header p {
-  color: var(--gold);
-  margin: 9px 0 0;
-  letter-spacing: 3px;
-  font-size: 12px;
+  color:var(--gold);
+  margin:9px 0 0;
+  letter-spacing:3px;
+  font-size:12px;
 }
 
 button {
-  background: var(--gold);
-  color: var(--navy);
-  border: 0;
-  border-radius: 5px;
-  padding: 14px 27px;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-  letter-spacing: 1px;
-  transition: .25s;
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:5px;
+  padding:14px 27px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  letter-spacing:1px;
+  transition:.25s;
 }
 
 button:hover {
-  background: #E5CA88;
-  transform: translateY(-2px);
+  background:#E5CA88;
+  transform:translateY(-2px);
 }
 
 .secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
 }
 
-.secondary:hover {
-  color: var(--navy);
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* INTRO */
+.hidden {display:none!important}
 
 #intro {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background:
-    radial-gradient(ellipse at center,
-    #284D72 0%, #102E50 55%, #07182C 100%);
-  animation: introFade 1.2s ease;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:radial-gradient(ellipse at center,
+    #284D72 0%,#102E50 55%,#07182C 100%);
+  animation:fade 1.2s ease;
 }
 
 .intro-content {
-  max-width: 760px;
-  width: 100%;
-  padding: 45px 25px;
-  background: #102E50CC;
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 50px #0005;
-  animation: introRise 1.2s ease;
+  max-width:760px;
+  width:100%;
+  padding:45px 25px;
+  background:#102E50CC;
+  border:1px solid var(--gold);
+  box-shadow:0 0 50px #0005;
+  animation:rise 1.2s ease;
 }
 
-.intro-brand {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 14px;
+.intro-brand,.victory-brand {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:14px;
 }
 
 .intro-content h1 {
-  color: var(--gold);
-  font-size: clamp(30px, 6vw, 54px);
-  letter-spacing: 3px;
-  margin: 22px 0;
+  color:var(--gold);
+  font-size:clamp(30px,6vw,54px);
+  letter-spacing:3px;
+  margin:22px 0;
 }
 
-.intro-content h2 {
-  color: white;
-  letter-spacing: 3px;
-}
+.intro-content h2 {letter-spacing:3px}
 
 .intro-content p {
-  color: #DCE5EF;
-  line-height: 1.8;
+  color:#DCE5EF;
+  line-height:1.8;
 }
 
 .gold-line {
-  width: 110px;
-  height: 2px;
-  background: var(--gold);
-  margin: 23px auto;
+  width:110px;
+  height:2px;
+  background:var(--gold);
+  margin:23px auto;
 }
 
-@keyframes introFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes fade {
+  from {opacity:0}
+  to {opacity:1}
 }
 
-@keyframes introRise {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes rise {
+  from {opacity:0;transform:translateY(30px)}
+  to {opacity:1;transform:translateY(0)}
 }
-
-/* GAME */
 
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 28px 15px 40px;
+  max-width:1100px;
+  margin:auto;
+  padding:28px 15px 40px;
 }
 
-main h2 {
-  color: var(--gold);
-  margin-bottom: 8px;
-}
+main h2 {color:var(--gold)}
 
 .subtitle {
-  color: #D4DFEB;
-  margin-bottom: 25px;
+  color:#D4DFEB;
+  margin-bottom:25px;
 }
 
 .game-area {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 23px;
-  align-items: start;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:23px;
+  align-items:start;
 }
 
 .panel {
-  background: #F5F6F8;
-  color: var(--navy);
-  padding: 18px;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px #0003;
+  background:#F5F6F8;
+  color:var(--navy);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 8px 25px #0003;
 }
 
 .panel h3 {
-  margin: 0 0 17px;
-  letter-spacing: 1px;
+  margin:0 0 17px;
+  letter-spacing:1px;
 }
 
-.board,
-.tray {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
+.board,.tray {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
 }
 
 .board {
-  padding: 5px;
-  background: #D5DFE9;
-  border-radius: 6px;
+  padding:5px;
+  background:#D5DFE9;
+  border-radius:6px;
 }
 
 .slot {
-  aspect-ratio: 8 / 9;
-  background: #E8EDF3;
-  border: 2px dashed #9AADC1;
-  border-radius: 4px;
-  overflow: hidden;
+  aspect-ratio:8/9;
+  background:#E8EDF3;
+  border:2px dashed #9AADC1;
+  border-radius:4px;
+  overflow:hidden;
 }
 
 .slot.correct {
-  border: 2px solid var(--gold);
-  animation: piecePop .35s ease;
+  border:2px solid var(--gold);
+  animation:pop .35s ease;
 }
 
 .tray {
-  min-height: 220px;
-  padding: 6px;
-  background: #E8EDF3;
-  border-radius: 6px;
+  min-height:220px;
+  padding:6px;
+  background:#E8EDF3;
+  border-radius:6px;
 }
 
 .piece {
-  width: 100%;
-  height: 100%;
-  background-image: url("BACKDROP%20BEDWATCHER.jpg");
-  background-repeat: no-repeat;
-  background-size: 300% 200%;
-  cursor: grab;
-  border-radius: 3px;
-  touch-action: none;
+  width:100%;
+  height:100%;
+  background-image:url("BACKDROP%20BEDWATCHER.jpg");
+  background-repeat:no-repeat;
+  background-size:300% 200%;
+  cursor:grab;
+  border-radius:3px;
+  touch-action:none;
 }
 
 .tray .piece {
-  border: 1px solid #B9C9D8;
-  box-shadow: 0 2px 5px #0002;
-}
-
-.piece:active {
-  cursor: grabbing;
-}
-
-.slot .piece {
-  cursor: default;
+  border:1px solid #B9C9D8;
+  box-shadow:0 2px 5px #0002;
 }
 
 .progress-container {
-  max-width: 500px;
-  height: 9px;
-  margin: 23px auto 12px;
-  background: #FFFFFF30;
-  border-radius: 20px;
-  overflow: hidden;
+  max-width:500px;
+  height:9px;
+  margin:23px auto 12px;
+  background:#FFFFFF30;
+  border-radius:20px;
+  overflow:hidden;
 }
 
 #progress {
-  width: 0%;
-  height: 100%;
-  background: var(--gold);
-  transition: width .4s;
+  width:0%;
+  height:100%;
+  background:var(--gold);
+  transition:width .4s;
 }
 
 #status {
-  color: #F0DFB5;
-  min-height: 25px;
-  font-weight: bold;
+  color:#F0DFB5;
+  min-height:25px;
+  font-weight:bold;
 }
 
 .controls {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 22px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:22px 0;
 }
 
 footer {
-  padding: 21px 10px;
-  background: var(--deep);
-  border-top: 1px solid var(--gold);
-  color: #D4DCE6;
-  font-size: 12px;
-  letter-spacing: 1px;
+  padding:21px 10px;
+  background:var(--deep);
+  border-top:1px solid var(--gold);
+  color:#D4DCE6;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 /* VICTORY */
 
 #victory {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #07182CF5;
-  overflow: hidden;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#07182CF5;
+  overflow:hidden;
 }
 
 .victory-content {
-  position: relative;
-  z-index: 2;
-  max-width: 720px;
-  width: 100%;
-  padding: 30px 20px;
-  animation: introRise 1s ease;
-}
-
-.victory-brand {
-  color: var(--gold);
-  letter-spacing: 5px;
+  position:relative;
+  z-index:2;
+  max-width:720px;
+  width:100%;
+  padding:30px 20px;
+  animation:rise 1s ease;
 }
 
 .victory-content h1 {
-  color: var(--gold);
-  font-size: clamp(40px, 8vw, 70px);
-  letter-spacing: 4px;
-  margin: 20px 0;
+  color:var(--gold);
+  font-size:clamp(40px,8vw,70px);
+  letter-spacing:4px;
+  margin:20px 0;
 }
 
-.victory-content h2 {
-  color: var(--gold);
-}
+.victory-content h2 {color:var(--gold)}
 
 .victory-content p {
-  line-height: 1.8;
-  color: #E5EAF0;
+  line-height:1.8;
+  color:#E5EAF0;
 }
 
 #finalImage {
-  width: min(90%, 650px);
-  border: 3px solid var(--gold);
-  border-radius: 5px;
-  box-shadow: 0 0 35px #C6A45B55;
-  margin: 15px 0;
+  width:min(90%,650px);
+  border:3px solid var(--gold);
+  border-radius:5px;
+  box-shadow:0 0 35px #C6A45B55;
+  margin:15px 0;
 }
 
 .confetti {
-  position: absolute;
-  top: -25px;
-  width: 9px;
-  height: 15px;
-  background: var(--gold);
-  animation: falling 3s linear infinite;
-  pointer-events: none;
+  position:absolute;
+  top:-25px;
+  width:9px;
+  height:15px;
+  background:var(--gold);
+  animation:falling 3s linear infinite;
+  pointer-events:none;
 }
 
 @keyframes falling {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-  }
+  to {transform:translateY(110vh) rotate(720deg)}
 }
 
-@keyframes piecePop {
-  50% { transform: scale(1.06); }
+@keyframes pop {
+  50% {transform:scale(1.06)}
 }
 
 @media(max-width:700px) {
-  .game-area {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    padding: 12px;
-  }
-
-  .intro-content {
-    padding: 30px 15px;
-  }
+  .game-area {grid-template-columns:1fr}
+  .panel {padding:12px}
+  .intro-content {padding:30px 15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MUSIC -->
-<audio
-  id="music"
-  src="puzzle%20music.MP3"
-  loop
-  preload="auto">
-</audio>
+<!-- ORIGINAL BACKGROUND MUSIC -->
+<audio id="music"
+src="puzzle%20music.MP3"
+loop
+preload="auto"></audio>
 
-<!-- INTRO SCREEN -->
+<!-- INTRO -->
 <div id="intro">
   <div class="intro-content">
-
-    <div class="intro-brand">
-      HOSPITAL SEGAMAT
-    </div>
-
+    <div class="intro-brand">HOSPITAL SEGAMAT</div>
     <div class="gold-line"></div>
 
     <h1>GRAND OPENING</h1>
-
     <h2>BEDWATCHER MUSTANG</h2>
 
     <p>
@@ -411,27 +351,21 @@ footer {
     <p style="font-size:12px">
       Muzik akan bermula apabila anda menekan butang perasmian.
     </p>
-
   </div>
 </div>
 
-<!-- HEADER -->
 <header>
   <h1>INTERACTIVE JIGSAW PUZZLE</h1>
   <p>BEDWATCHER MUSTANG</p>
 </header>
 
-<!-- GAME -->
 <main>
-
   <h2>Lengkapkan Puzzle</h2>
-
   <p class="subtitle">
     Seret enam kepingan ke kedudukan yang betul.
   </p>
 
   <div class="game-area">
-
     <section class="panel">
       <h3>RUANG PUZZLE</h3>
       <div class="board" id="board"></div>
@@ -441,7 +375,6 @@ footer {
       <h3>KEPINGAN PUZZLE</h3>
       <div class="tray" id="tray"></div>
     </section>
-
   </div>
 
   <div class="progress-container">
@@ -453,43 +386,33 @@ footer {
   </div>
 
   <div class="controls">
+    <button onclick="startGame()">MULA SEMULA</button>
 
-    <button onclick="startGame()">
-      MULA SEMULA
-    </button>
-
-    <button
-      class="secondary"
-      id="musicButton"
-      onclick="toggleMusic()">
+    <button class="secondary"
+    id="musicButton"
+    onclick="toggleMusic()">
       ♫ MUSIC OFF
     </button>
-
   </div>
-
 </main>
 
 <footer>
   HOSPITAL SEGAMAT | INTERACTIVE DIGITAL EXPERIENCE
 </footer>
 
-<!-- VICTORY SCREEN -->
+<!-- VICTORY -->
 <div id="victory" class="hidden">
-
   <div class="victory-content">
 
-    <div class="victory-brand">
-      HOSPITAL SEGAMAT
-    </div>
+    <div class="victory-brand">HOSPITAL SEGAMAT</div>
 
     <h1>TAHNIAH!</h1>
-
     <div class="gold-line"></div>
 
     <img
-      id="finalImage"
-      src="BACKDROP%20BEDWATCHER.jpg"
-      alt="Gambar majlis lengkap">
+    id="finalImage"
+    src="BACKDROP%20BEDWATCHER.jpg"
+    alt="Gambar majlis lengkap">
 
     <h2>PUZZLE BERJAYA DILENGKAPKAN!</h2>
 
@@ -500,12 +423,9 @@ footer {
 
     <div class="gold-line"></div>
 
-    <button onclick="playAgain()">
-      MAIN SEMULA
-    </button>
+    <button onclick="playAgain()">MAIN SEMULA</button>
 
   </div>
-
 </div>
 
 <script>
@@ -522,11 +442,29 @@ const musicButton = document.getElementById("musicButton");
 
 let completed = 0;
 let musicEnabled = false;
+let audioContext = null;
+let celebrationStarted = false;
+
+/* CREATE AUDIO CONTEXT */
+
+function prepareAudio() {
+  if (!audioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (AudioContextClass) {
+      audioContext = new AudioContextClass();
+    }
+  }
+
+  if (audioContext && audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+}
 
 /* CREATE PUZZLE PIECE */
 
 function makePiece(n) {
-
   const piece = document.createElement("div");
 
   piece.className = "piece";
@@ -540,10 +478,7 @@ function makePiece(n) {
     `${col * 50}% ${row * 100}%`;
 
   piece.addEventListener("dragstart", function(e) {
-
     e.dataTransfer.setData("text/plain", n);
-    e.dataTransfer.effectAllowed = "move";
-
   });
 
   return piece;
@@ -552,26 +487,21 @@ function makePiece(n) {
 /* CREATE BOARD */
 
 function setupBoard() {
-
   board.innerHTML = "";
 
   for (let i = 0; i < 6; i++) {
-
     const slot = document.createElement("div");
 
     slot.className = "slot";
     slot.dataset.target = i;
 
     slot.addEventListener("dragover", function(e) {
-
       if (!slot.classList.contains("correct")) {
         e.preventDefault();
       }
-
     });
 
     slot.addEventListener("drop", function(e) {
-
       e.preventDefault();
 
       if (slot.children.length > 0) return;
@@ -581,10 +511,8 @@ function setupBoard() {
       );
 
       if (number !== Number(slot.dataset.target)) {
-
         statusText.textContent =
           "Belum tepat! Cuba kepingan yang lain.";
-
         return;
       }
 
@@ -595,9 +523,7 @@ function setupBoard() {
       if (!piece) return;
 
       slot.appendChild(piece);
-
       slot.classList.add("correct");
-
       piece.draggable = false;
 
       completed++;
@@ -609,27 +535,22 @@ function setupBoard() {
         `HEBAT! ${completed} / 6 KEPINGAN SELESAI`;
 
       if (completed === 6) {
-
         statusText.textContent =
           "TAHNIAH! PUZZLE BERJAYA DILENGKAPKAN!";
 
         setTimeout(showVictory, 800);
-
       }
-
     });
 
     board.appendChild(slot);
-
   }
-
 }
 
-/* START OR RESET GAME */
+/* RESET GAME */
 
 function startGame() {
-
   completed = 0;
+  celebrationStarted = false;
 
   victory.classList.add("hidden");
 
@@ -639,38 +560,28 @@ function startGame() {
     "Susun keenam-enam kepingan untuk melengkapkan gambar.";
 
   setupBoard();
-
   tray.innerHTML = "";
 
-  let pieces = [0, 1, 2, 3, 4, 5];
+  let pieces = [0,1,2,3,4,5];
 
   for (let i = pieces.length - 1; i > 0; i--) {
-
     const j = Math.floor(Math.random() * (i + 1));
-
-    [pieces[i], pieces[j]] =
-      [pieces[j], pieces[i]];
-
+    [pieces[i],pieces[j]] = [pieces[j],pieces[i]];
   }
 
-  pieces.forEach(n => {
-
-    tray.appendChild(makePiece(n));
-
-  });
-
+  pieces.forEach(n => tray.appendChild(makePiece(n)));
 }
 
-/* MAIN PERASMIAN - MUSIC STARTS HERE */
+/* START GAME AND MUSIC */
 
 async function beginGame() {
+  prepareAudio();
 
   intro.classList.add("hidden");
 
   startGame();
 
   music.volume = 0.65;
-
   musicEnabled = true;
 
   musicButton.textContent = "♫ MUSIC ON";
@@ -679,103 +590,198 @@ async function beginGame() {
     "Muzik dimainkan. Selamat melengkapkan puzzle!";
 
   try {
-
     await music.play();
-
-  } catch (error) {
-
+  } catch(error) {
     musicEnabled = false;
-
     musicButton.textContent = "♫ MUSIC OFF";
 
     statusText.textContent =
       "Audio tidak dapat dimainkan. Sila semak fail MP3.";
-
-    console.error("Audio error:", error);
-
   }
-
 }
 
 /* MUSIC CONTROL */
 
 async function toggleMusic() {
-
   if (music.paused) {
-
     try {
-
       await music.play();
 
       musicEnabled = true;
-
       musicButton.textContent = "♫ MUSIC ON";
 
       statusText.textContent = "Muzik sedang dimainkan.";
-
-    } catch (error) {
-
-      musicEnabled = false;
-
-      statusText.textContent =
-        "Muzik tidak dapat dimainkan.";
-
+    } catch(error) {
+      statusText.textContent = "Muzik tidak dapat dimainkan.";
     }
-
   } else {
-
     music.pause();
 
     musicEnabled = false;
-
     musicButton.textContent = "♫ MUSIC OFF";
 
     statusText.textContent = "Muzik dihentikan.";
-
   }
-
 }
 
-/* VICTORY */
+/* CINEMATIC AUDIO FADE OUT */
+
+function fadeOutMusic() {
+  const startVolume = music.volume;
+  const duration = 1200;
+  const steps = 24;
+  let step = 0;
+
+  const fadeTimer = setInterval(() => {
+    step++;
+
+    music.volume = Math.max(
+      0,
+      startVolume * (1 - step / steps)
+    );
+
+    if (step >= steps) {
+      clearInterval(fadeTimer);
+      music.pause();
+      music.currentTime = 0;
+      music.volume = 0.65;
+    }
+  }, duration / steps);
+}
+
+/* GENERATE DIGITAL AUDIENCE APPLAUSE */
+
+function playApplause() {
+  if (!audioContext) return;
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  const ctx = audioContext;
+  const now = ctx.currentTime;
+
+  // Create a reusable noise buffer.
+  const buffer = ctx.createBuffer(
+    1,
+    ctx.sampleRate,
+    ctx.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < data.length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  // Multiple overlapping claps create an applause effect.
+  for (let i = 0; i < 170; i++) {
+    const source = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    source.buffer = buffer;
+
+    filter.type = "bandpass";
+    filter.frequency.value = 1100 + Math.random() * 2100;
+    filter.Q.value = 0.6 + Math.random() * 1.4;
+
+    const start = now + Math.random() * 5.5;
+    const duration = 0.045 + Math.random() * 0.09;
+    const volume = 0.035 + Math.random() * 0.09;
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(
+      volume, start + 0.008
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001, start + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    source.start(start);
+    source.stop(start + duration + 0.02);
+  }
+
+  // Add a gentle cinematic victory chime.
+  const notes = [
+    {freq:523.25,time:0},
+    {freq:659.25,time:0.22},
+    {freq:783.99,time:0.44},
+    {freq:1046.50,time:0.72}
+  ];
+
+  notes.forEach(note => {
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = note.freq;
+
+    const start = now + note.time;
+
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(
+      0.12,start + 0.035
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,start + 1.3
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 1.35);
+  });
+}
+
+/* VICTORY CELEBRATION */
 
 function showVictory() {
+  if (celebrationStarted) return;
 
+  celebrationStarted = true;
+
+  // Stop background music smoothly.
+  fadeOutMusic();
+
+  // Switch to applause and victory sound.
+  playApplause();
+
+  // Show celebration screen.
   victory.classList.remove("hidden");
 
-  // Music intentionally continues playing.
-
-  for (let i = 0; i < 80; i++) {
-
+  // Gold confetti animation.
+  for (let i = 0; i < 100; i++) {
     const c = document.createElement("div");
 
     c.className = "confetti";
-
     c.style.left = Math.random() * 100 + "%";
-
-    c.style.animationDelay =
-      Math.random() * 2 + "s";
-
+    c.style.animationDelay = Math.random() * 2 + "s";
     c.style.animationDuration =
-      (2 + Math.random() * 2) + "s";
+      (2.5 + Math.random() * 2) + "s";
 
     victory.appendChild(c);
-
   }
-
 }
 
-/* PLAY AGAIN - KEEP MUSIC PLAYING */
+/* PLAY AGAIN */
 
 function playAgain() {
-
   victory.querySelectorAll(".confetti").forEach(c => {
     c.remove();
   });
 
+  // Start the background music again for the next round.
+  if (musicEnabled) {
+    music.play().catch(() => {});
+  }
+
   startGame();
-
-  // Do not stop or restart music here.
-
 }
 
 startGame();
