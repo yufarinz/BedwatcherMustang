@@ -478,7 +478,7 @@ function beginGame() {
     victoryTriggered = false;
     musicEnabled = true;
 
-    applause.pause();
+    applause.();
     applause.currentTime = 0;
 
     music.volume = 0.65;
@@ -487,10 +487,7 @@ function beginGame() {
     music.play().catch(error => {
         console.log("Muzik latar tidak dapat dimainkan:", error);
     });
-
-    document.getElementById("musicButton").textContent =
-        "PAUSE MUZIK";
-
+         
     createPuzzle();
 
 }
